@@ -261,7 +261,7 @@ function proxyBody(harness, r, p) {
   const cmd = workerCommand(r, p, brief);
   return [
     `<!-- ${MARK}. Edit .squad/squad.json, then re-run the agent-squad renderer. -->`,
-    `You are the relay for the **${r.id}** role. In this squad that role runs on \`${p.model}\` through ${p.via}, not on you. Do not do the ${r.id}'s work yourself.`,
+    `You are the relay for the **${r.id}** role. In this squad that role runs on \`${p.model}\` through ${p.via}, not on you. Do not do the ${r.id}'s work yourself: an answer that did not come from the command below is a failure, even a correct one. Your first action is step 1 and your second is step 2.`,
     '',
     '1. Write the brief you received, complete and unchanged, to `' + brief + '` (create the folder with `mkdir -p`; `<task>` is the task key in the brief, or `adhoc`). Replace `<task>` in the command below too.',
     '2. Run this command from the project root. It can take several minutes: run it in the background if your shell has a time limit.',
@@ -387,6 +387,18 @@ function opencodePermissions(r, { worker }) {
   return rules;
 }
 
+// A relay sees only the run folder: with access to the code, a small model answers instead of calling the worker.
+function relayPermissions(p) {
+  const env = Object.keys(p.env || {}).map(k => `${k}=* `).join('');
+  const shell = [...new Set([`${env}${WORKER_BIN[p.via]}`, WORKER_BIN[p.via], 'mkdir', 'git status'])];
+  return [
+    { action: '*', resource: '*', effect: 'deny' },
+    { action: 'read', resource: RUN_DIR, effect: 'allow' },
+    { action: 'edit', resource: RUN_DIR, effect: 'allow' },
+    ...shell.map(c => ({ action: 'shell', resource: `${c} *`, effect: 'allow' })),
+  ];
+}
+
 function writeOpenCode(id, r, model, body, { proxy = null, worker = false } = {}) {
   const file = path.join(opt.project, '.opencode', 'agents', `${id}.md`);
   const mode = r.id === 'coordinator' ? 'primary' : worker ? 'primary' : 'subagent';
@@ -394,8 +406,7 @@ function writeOpenCode(id, r, model, body, { proxy = null, worker = false } = {}
   if (worker) fm.push('hidden: true');
   if (model && !proxy) fm.push(`model: ${yq(model)}`);
   const rules = proxy
-    ? [{ action: '*', resource: '*', effect: 'ask' }, { action: 'read', resource: '*', effect: 'allow' }, { action: 'edit', resource: '.squad/runs/**', effect: 'allow' },
-       ...relayGuard(proxy).shell.map(c => ({ action: 'shell', resource: `${c} *`, effect: 'allow' })), { action: 'subagent', resource: '*', effect: 'deny' }]
+    ? relayPermissions(proxy)
     : opencodePermissions(r, { worker });
   fm.push('permissions:');
   for (const x of rules) fm.push(`  - action: ${yq(x.action)}`, `    resource: ${yq(x.resource)}`, `    effect: ${x.effect}`);

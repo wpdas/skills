@@ -119,6 +119,17 @@ describe('render', () => {
     runRender();
     assert.equal(agents().match(/agent-squad:start/g).length, 1);
   });
+  it('gives an OpenCode relay access to the run folder only', () => {
+    const roles = { ...config.roles, reviewer: { models: { opencode: { via: 'claude-code', model: 'opus' } } } };
+    fs.writeFileSync(path.join(root, '.squad/squad.json'), JSON.stringify({ ...config, harnesses: ['claude-code', 'opencode'], roles }));
+    runRender();
+    const agent = fs.readFileSync(path.join(root, '.opencode/agents/reviewer.md'), 'utf8');
+    assert.match(agent, /action: "\*"\n +resource: "\*"\n +effect: deny/);
+    assert.match(agent, /resource: "claude -p \*"\n +effect: allow/);
+    assert.doesNotMatch(agent, /action: "read"\n +resource: "\*"/);
+    fs.writeFileSync(path.join(root, '.squad/squad.json'), JSON.stringify(config));
+    runRender();
+  });
   it('updates the hook of an older version instead of adding another', () => {
     const f = path.join(root, '.claude/settings.json'); const j = readJson('.claude/settings.json');
     j.hooks.PreToolUse[0].matcher = 'Bash|Edit|Write|MultiEdit';
