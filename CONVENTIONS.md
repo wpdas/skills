@@ -44,5 +44,7 @@ How skills in this repository are written.
 1. An idea starts in [IDEAS.md](IDEAS.md), with the pattern observed.
 2. It becomes a draft in `skills/<name>/` (the `skill-creator` skill helps structure it and test the
    description).
-3. Install it from the local folder (`npx skills add ./ -s <name> -y`), use it on real projects, fix it.
-4. Commit with the reason for the change; push; `npx skills update` on other machines.
+3. Install it from the local folder, inside another project (`npx skills add <path to this repository> -s <name> -y`),
+   use it on real projects, fix it.
+4. Update the files listed in [AGENTS.md](AGENTS.md#what-to-change-and-where).
+5. Commit with the reason for the change; push; `npx skills update` on other machines.
