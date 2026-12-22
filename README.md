@@ -3,9 +3,21 @@
 Agent skills for AI coding agents: Claude Code, OpenCode, Codex and any other harness that reads the
 [`SKILL.md` format](https://agentskills.io). Install them with the [`skills` CLI](https://github.com/vercel-labs/skills).
 
+### Orchestration
+
+How agents split, hand over and track work.
+
 | Skill | What it does |
 | --- | --- |
 | [`agent-squad`](skills/agent-squad/SKILL.md) | Sets up a squad of coding agents for a project (coordinator, developer, QA, reviewer, documenter and more), with a model per role (Claude, GPT or local) and your issue tracker wired in, from one config that works in Claude Code, OpenCode and Codex. |
+
+### Environment
+
+The machine the agent runs on.
+
+| Skill | What it does |
+| --- | --- |
+| [`keep-awake`](skills/keep-awake/SKILL.md) | Keeps the computer from going to sleep while an agent works, on macOS, Linux and Windows, and lets go when the work ends. |
 
 ## Install
 
@@ -15,7 +27,7 @@ Requires Node.js 22 or newer.
 # list what this repository offers
 npx skills add wpdas/skills -l
 
-# install agent-squad for the current project, in the agents you pick
+# install a skill for the current project, in the agents you pick
 npx skills add wpdas/skills -s agent-squad
 
 # install it for your user (every project), in Claude Code, OpenCode and Codex
@@ -201,6 +213,24 @@ Tested on 2026-12-21 with Claude Code 2.1.354, OpenCode 2.5.1 and Codex CLI 0.17
 
 ---
 
+## keep-awake
+
+> "Don't let my computer sleep while you work on this." · "I'm going to bed, keep going until it's done."
+
+The agent keeps the system awake before the long work and releases it at the end. If it forgets, it is released when
+the harness exits (where that can be detected) or after a time limit, 8 hours by default.
+
+- It uses what the system already has: `caffeinate` on macOS, `systemd-inhibit` on Linux, `SetThreadExecutionState`
+  on Windows. Power settings are not changed.
+- The screen can still turn off and lock. Ask for the display to stay on if you need it.
+- **Closing a laptop's lid still puts it to sleep.**
+
+Tested on 2026-12-22 on macOS with Claude Code 2.1.355, OpenCode 2.5.1 and Codex CLI 0.179.0, and on Linux in a
+container. Not yet tested on a real Windows machine. Details:
+[references/platforms.md](skills/keep-awake/references/platforms.md).
+
+---
+
 ## Repository layout
 
 ```
@@ -210,18 +240,22 @@ skills/
     references/     # loaded only when needed
     templates/      # files the skill copies into projects
     scripts/        # scripts the skill runs
+tests/
+  <skill-name>/     # tests for its scripts, not installed
+AGENTS.md           # guide for agents maintaining this repository (CLAUDE.md imports it)
 CONVENTIONS.md      # how skills here are written
 IDEAS.md            # patterns that may become skills
 ```
 
 `skills/<name>/SKILL.md` is the layout the `skills` CLI and most skill repositories use for multi-skill
-repositories. To try a change before pushing, install from the local folder:
+repositories. To try a change before pushing, install from the local folder, in another project:
 
 ```sh
-npx skills add ./ -s agent-squad -a claude-code -y
+npx skills add <path to this repository> -s agent-squad -a claude-code -y
 ```
 
-Writing a new skill: [CONVENTIONS.md](CONVENTIONS.md).
+Writing a new skill: [CONVENTIONS.md](CONVENTIONS.md). Files to update when adding, renaming or removing one:
+[AGENTS.md](AGENTS.md#what-to-change-and-where).
 
 ## Credits
 
