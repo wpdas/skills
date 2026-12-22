@@ -58,6 +58,8 @@ file becomes a thin relay (a cheap model with Read, Write and Bash) that:
 1. writes the brief to `.squad/runs/<task>/<role>-brief.md`;
 2. runs the worker non-interactively in the other harness;
 3. returns the worker's handoff unchanged, or `BLOCKED` if it failed. It never does the work itself.
+   In OpenCode the relay can read only `.squad/runs/`: a local model with access to the code answered the brief
+   itself instead of calling the worker (seen on 2026-12-22).
 
 Worker commands generated:
 
