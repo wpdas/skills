@@ -20,6 +20,8 @@ How skills in this repository are written.
   says **when** to use it (triggers), not only what it does.
 - The body stays under 500 lines: the steps and the decisions. Long tables, full examples and file templates go
   to `references/` (read on demand) and `templates/` (copied into projects). Scripts go to `scripts/`.
+- A `README.md` next to it, for people: install command, how to ask for the skill, what it does, limits, what was
+  tested, credits. The root README only lists the skill.
 - Written in English. Tool names, commands and config fields stay as they are.
 
 ## Content
