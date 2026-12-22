@@ -6,13 +6,15 @@ Guide for agents working **on this repository**. It holds agent skills that peop
 
 - [CONVENTIONS.md](CONVENTIONS.md): how a skill is written. Read it before writing or changing one.
 - [IDEAS.md](IDEAS.md): patterns that may become skills.
-- [README.md](README.md): what users read: the catalog, how to install, a section per skill.
+- [README.md](README.md): the catalog and how to install. Keep it short: anything about one skill goes to that skill's
+  `README.md`.
 
 ## Layout
 
 ```
 skills/<name>/          # everything here is installed on the user's machine
-  SKILL.md              # required
+  SKILL.md              # required; for agents
+  README.md             # required; for people. Installed too, so SKILL.md does not point to it
   references/ templates/ scripts/   # only if needed
 tests/<name>/           # tests for the skill's scripts; not installed
 ```
@@ -44,8 +46,7 @@ A category appears in the README once it has a skill. Add a new category here on
 | `skills/<name>/` | create | edit, raise `metadata.version` | move; `name` = folder | delete |
 | `tests/<name>/` | create, if it has scripts | update | move; fix the paths inside | delete |
 | `README.md`, catalog table | add a row | if the summary changed | update the row and link | delete the row, and the category if empty |
-| `README.md`, `## <name>` section | add: how to ask for it, what it does, limits | update | update the heading and links | delete |
-| `README.md`, install examples and credits | - | - | if they name it | if they name it |
+| `skills/<name>/README.md` | create: install, how to ask for it, what it does, limits, what was tested, credits | update | update the heading and commands | deleted with the folder |
 | `IDEAS.md` | delete the idea it came from | - | - | - |
 | `AGENTS.md`, `CONVENTIONS.md` | only if a rule changed | same | if they name it | if they name it |
 
@@ -66,7 +67,7 @@ npx skills add <path to this repository> -s <name> -a claude-code -a opencode -a
 ```
 
 - Say in the skill what was tested, with versions and date, and what was not.
-- Check that relative links in `SKILL.md` and the README resolve.
+- Check that relative links in `SKILL.md` and both READMEs resolve.
 - `codex exec` waits for stdin in scripts: add `</dev/null`.
 - Do not run `npx skills add ./` without `-l` here: it writes the installed copies into this repository.
 
