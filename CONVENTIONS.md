@@ -47,4 +47,5 @@ How skills in this repository are written.
 3. Install it from the local folder, inside another project (`npx skills add <path to this repository> -s <name> -y`),
    use it on real projects, fix it.
 4. Update the files listed in [AGENTS.md](AGENTS.md#what-to-change-and-where).
-5. Commit with the reason for the change; push; `npx skills update` on other machines.
+5. Commit with the reason for the change, push the branch and open a pull request to `main`
+   ([how](AGENTS.md#delivering-a-change)). Once merged, `npx skills update` on other machines.

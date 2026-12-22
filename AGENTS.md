@@ -69,3 +69,16 @@ npx skills add <path to this repository> -s <name> -a claude-code -a opencode -a
 - Check that relative links in `SKILL.md` and the README resolve.
 - `codex exec` waits for stdin in scripts: add `</dev/null`.
 - Do not run `npx skills add ./` without `-l` here: it writes the installed copies into this repository.
+
+## Delivering a change
+
+Every change reaches `main` through a pull request; do not commit or push to `main` directly.
+
+1. Work on a branch. Update it with `main` (`git fetch`, then merge) and run the tests of every skill again.
+2. Commit with the reason for the change, only the files of this change. Other agents may be working in this
+   repository: never discard or include changes you did not make.
+3. When the work is finished and checked, push the branch and open the pull request to `main` with `gh pr create`,
+   without asking again. Say what changed, what was tested and what was not.
+4. Merging is the user's decision.
+
+The repository is public: before pushing, check the diff for personal paths, hostnames, addresses and keys.
