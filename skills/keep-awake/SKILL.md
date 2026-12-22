@@ -1,9 +1,9 @@
 ---
 name: keep-awake
-description: Keeps the computer awake while an AI agent works, on macOS (caffeinate), Linux (systemd-inhibit) and Windows (SetThreadExecutionState), in Claude Code, OpenCode, Codex and other harnesses. Lets go by itself when the harness exits or a time limit passes. Use when the user asks not to let the computer, PC, Mac or laptop sleep, suspend or idle while the agent works, mentions caffeinate or "keep awake", says they are leaving a long task running (overnight, while away, "I'm going to bed, keep going"), or asks whether the computer is being kept awake or wants it to sleep again.
+description: "Keeps the computer awake while an AI agent works, on macOS (caffeinate), Linux (systemd-inhibit) and Windows, in Claude Code, OpenCode, Codex and other harnesses, and lets it sleep again at the end. Load it BEFORE starting the work whenever the user leaves you working alone - going to bed, to lunch, to a meeting, out, or \"I'll check later/tomorrow\" - even if they never mention the computer, because if it sleeps the work stops. Also use when the user asks not to let the computer, Mac, PC or laptop sleep, suspend or turn the screen off while you work, mentions caffeinate, asks whether you are keeping it awake, or wants it to sleep again. Not for permanent power settings, finding out why a computer does not sleep, or sleep, idle and wake locks in the user's own code or servers."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Keep awake

@@ -36,3 +36,12 @@ Checked on 2026-12-22 with Claude Code 2.1.355, OpenCode 2.5.1 and Codex CLI 0.1
 `start` runs the system's tool, which runs `awake.mjs hold`; the system stays awake while that process lives. Every
 second it checks its state file (in the temporary folder, `agent-keep-awake-<user>/<id>.json`), the time limit and
 the harness process, and exits when any of them is gone. `stop` deletes the file.
+
+## When agents load it
+
+The description was measured on 2026-12-22 with 26 requests, 3 runs each, half of them near misses ("add a sleep to
+the retry", "set `pmset` permanently"). Claude Opus 5.6 in Claude Code: 78 of 78 right. A local model (qwen4) in
+OpenCode: 74 of 78, with 2 wrong and 2 that timed out. Codex
+(gpt-6.3-astra, no reasoning, 4 requests only) is weaker: it loaded the skill in 2 of 9 runs where the user leaves
+without mentioning the computer, and in 3 of 3 for a permanent `pmset` setting, where it should not. In Codex, ask for
+it explicitly ("don't let my computer sleep") or turn on `prevent_idle_sleep`.
