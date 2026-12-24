@@ -34,7 +34,7 @@ questions per call: round 1 is the four below, round 2 the rest (in two calls if
 6. **Tracker access**: how agents reach it. Options in order of preference: an MCP server already configured,
    the official CLI (`gh`, `glab`, `acli`, `az`), the browser (Claude in Chrome or another browser tool, only
    if the harness has one), or "I will paste issues". Also: the project/board/database to use, and whether the
-   coordinator may comment on issues without asking (`autoComment`, default no).
+   coordinator may comment on issues and mark their acceptance criteria without asking (`autoComment`, default no).
 7. **Approvals**: what runs without asking. Default: reading, the project's test/lint/typecheck commands and
    read-only git. Always asks: push, deploy, publish, delete, posting in the tracker, installing packages.
    Extra commands to allow go to `project.extraAllowedCommands`.

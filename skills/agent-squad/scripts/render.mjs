@@ -247,7 +247,7 @@ function roleBody(r, { worker = false, steps = 0 } = {}) {
     '3. `AGENTS.md`: the project conventions and commands.',
     '',
     `Rigor: **${squad.rigor || 'light'}**. ${limitsLine(r)}${r.id === 'coordinator' ? '' : ' Your notes, reports, attachments and evidence go in `.squad/runs/<task>/`.'}`,
-    worker ? 'You run non-interactively: never wait for approval. Never send a denied command again, in any form: continue without it and report the exact command or file in your handoff under `risks`. If the same command fails twice with the same error, change the approach. If you cannot finish without it, hand off with state `BLOCKED`.' + (steps ? ` You have at most ${steps} steps, then your tools stop: if that happens, answer with the handoff, state \`BLOCKED\`, saying what is done and what is left.` : '') : calls,
+    worker ? 'You run non-interactively: never wait for approval. Never send a denied command again, in any form: continue without it and report the exact command or file in your handoff under `risks`. A line that chains commands is denied whole if one part is not allowed: run the project\'s commands alone. If the same command fails twice with the same error, change the approach. If you cannot finish without it, hand off with state `BLOCKED`.' + (steps ? ` You have at most ${steps} steps, then your tools stop: if that happens, answer with the handoff, state \`BLOCKED\`, saying what is done and what is left.` : '') : calls,
     isCoord
       ? 'Talk to the operator in short status lines; require a handoff message (format in `.squad/workflow.md`) from every role you dispatch.'
       : 'End every turn with a handoff message in the format of `.squad/workflow.md`.',

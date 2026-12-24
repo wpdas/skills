@@ -93,6 +93,9 @@ every harness. Roles may consult each other with questions (dotted lines) but ha
 turn ends with a short handoff message (task, state, branch, SHA, checks, evidence, risks, next), and run state
 is kept in `.squad/runs/<task>/` so a new session can pick up where the last one stopped.
 
+Before a task closes, the coordinator marks in the tracker the acceptance criteria QA confirmed, or comments with the
+result of each one where nothing can be marked. What was not met stays unmarked, and you hear about it first.
+
 ## Task lifecycle
 
 ```mermaid
@@ -180,6 +183,16 @@ CLAUDE.md                      # @AGENTS.md (if missing)
 
 Re-rendering is safe: generated files carry a marker and are rewritten; files you wrote yourself are never
 overwritten without `--force`; `workflow.md` and the role files are created once and then belong to you.
+
+### Getting new rules in a project that already has a squad
+
+Rendering again does not change `.squad/workflow.md` or `.squad/roles/*.md`, so new rules in them (such as marking the
+acceptance criteria before closing, since 0.3.0) do not arrive by themselves. Run `npx skills update`, then ask:
+
+> "Update the agent squad: compare our workflow and role files with the skill's templates and show me what is missing."
+
+The agent proposes the additions as a diff and keeps your changes. For the acceptance criteria the files are
+`workflow.md`, `roles/coordinator.md` and `roles/qa.md`.
 
 Tested on 2026-12-21 with Claude Code 2.1.354, OpenCode 2.5.1 and Codex CLI 0.179.0. Details per harness:
 [references/harnesses.md](references/harnesses.md). Effort as an OpenCode variant: tested on 2026-12-24 with OpenCode 2.6.7
