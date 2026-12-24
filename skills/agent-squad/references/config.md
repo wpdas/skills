@@ -36,7 +36,7 @@ Full example: `templates/squad.example.json`.
     "project": "acme/acme-web",          // repo, project key, team, database or board
     "url": "https://...",                // for browser access
     "baseBranch": "main",
-    "autoComment": false,                // may the coordinator comment on issues without asking?
+    "autoComment": false,                // may the coordinator comment and mark acceptance criteria without asking?
     "createMissing": true                // create an issue for requests that have none
   },
   "roles": {

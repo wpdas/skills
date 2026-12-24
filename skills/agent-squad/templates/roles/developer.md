@@ -20,6 +20,8 @@ Do not create temporary files in the repository. If you cannot avoid a scratch f
 
 - A denied command stays denied. Do not send it again, nor the same action in another form (another tool, flag, path
   or script). Continue without it and report it under `risks`.
+- Run the project's commands alone, as `AGENTS.md` writes them. A line that chains commands is denied whole if one part
+  is not allowed: then run the project's command by itself, once, before you call it denied.
 - If the same command fails twice with the same error, change the approach. If there is no other approach, hand off
   with state `BLOCKED`: the command, the error and what you tried.
 - A leftover file you cannot delete is not a reason to stop: name it under `risks` and move on.
