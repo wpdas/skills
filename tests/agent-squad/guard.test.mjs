@@ -126,9 +126,19 @@ describe('render', () => {
     const agent = fs.readFileSync(path.join(root, '.opencode/agents/reviewer.md'), 'utf8');
     assert.match(agent, /action: "\*"\n +resource: "\*"\n +effect: deny/);
     assert.match(agent, /resource: "claude -p \*"\n +effect: allow/);
+    assert.match(agent, /the only shell commands you may run are `mkdir`, `git status`\. Anything/);
+    assert.doesNotMatch(agent, /resource: "(ls|cat) \*"/);
     assert.doesNotMatch(agent, /action: "read"\n +resource: "\*"/);
     fs.writeFileSync(path.join(root, '.squad/squad.json'), JSON.stringify(config));
     runRender();
+  });
+  it('tells a relay which commands it may run, and they are the ones the guard accepts', () => {
+    const text = fs.readFileSync(path.join(root, '.claude/agents/helper.md'), 'utf8');
+    const listed = text.match(/the only shell commands you may run are (.*?)\. Anything/)[1].split(', ').map(c => c.replaceAll('`', ''));
+    assert.deepEqual(listed, ['mkdir', 'git status', 'ls', 'cat']);
+    for (const c of listed) assert.ok(bash('helper', `${c} .`), c);
+    for (const c of ['echo x', 'pwd', 'git -C . status', 'cat > .squad/runs/T-1/b.md <<EOF\nx\nEOF', 'ls && echo x']) assert.ok(!bash('helper', c), c);
+    assert.ok(call('helper', 'Write', { file_path: path.join(root, '.squad/runs/T-1/helper-brief.md') }));
   });
   it('updates the hook of an older version instead of adding another', () => {
     const f = path.join(root, '.claude/settings.json'); const j = readJson('.claude/settings.json');

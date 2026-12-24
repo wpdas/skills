@@ -75,7 +75,9 @@ npx skills add <path to this repository> -s <name> -a claude-code -a opencode -a
 
 Every change reaches `main` through a pull request; do not commit or push to `main` directly.
 
-1. Work on a branch. Update it with `main` (`git fetch`, then merge) and run the tests of every skill again.
+1. Open a new branch from the updated `main` (`git fetch`, then `git switch -c <branch> origin/main`) for each change,
+   however small, including a follow-up to a change that was already merged. Do not add an unrelated change to a branch
+   that is open. Before finishing, merge `main` again if it moved and run the tests of every skill.
 2. Commit with the reason for the change, only the files of this change. Other agents may be working in this
    repository: never discard or include changes you did not make.
 3. When the work is finished and checked, push the branch and open the pull request to `main` with `gh pr create`,
