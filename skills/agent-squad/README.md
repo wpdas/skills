@@ -126,11 +126,16 @@ thin agent that hands the brief to a worker in another harness and returns its h
 ```json
 "developer": {
   "models": {
-    "claude-code": { "via": "opencode", "model": "ollama/qwen3-coder" },
-    "opencode": "ollama/qwen3-coder"
-  }
+    "claude-code": { "via": "opencode", "model": "<provider>/<local-model>" },
+    "opencode": "<provider>/<local-model>"
+  },
+  "effort": "high"
 }
 ```
+
+In OpenCode, `effort` becomes a variant of the model (`<provider>/<local-model>#high`). If the model does not have it, or it
+cannot be checked, the render says so. A local model may not reason at all without one, so the wizard asks for the level and
+tests it.
 
 Local models work best as the developer on a closed spec with QA in the loop; see
 [references/models.md](references/models.md) for the data behind that advice.
@@ -177,7 +182,8 @@ Re-rendering is safe: generated files carry a marker and are rewritten; files yo
 overwritten without `--force`; `workflow.md` and the role files are created once and then belong to you.
 
 Tested on 2026-12-21 with Claude Code 2.1.354, OpenCode 2.5.1 and Codex CLI 0.179.0. Details per harness:
-[references/harnesses.md](references/harnesses.md).
+[references/harnesses.md](references/harnesses.md). Effort as an OpenCode variant: tested on 2026-12-24 with OpenCode 2.6.7
+and a local model.
 
 ## Credits
 

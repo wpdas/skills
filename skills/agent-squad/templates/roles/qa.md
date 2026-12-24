@@ -19,5 +19,13 @@ You check a delivery against its acceptance criteria. You are worth what you *ru
 8. End with the verdict: `APPROVED` or `REJECTED`, and the SHA it applies to.
 
 Commit the tests you wrote on the task branch, with the task key in the message.
-Scratch files and probes go in `.squad/runs/<KEY>/` (not committed), never in the source or test folders: you
-may not be allowed to delete files afterwards.
+Do not create temporary files in the repository. If you cannot avoid a scratch file or probe, its only place is
+`.squad/runs/<KEY>/` (not committed), and it stays there: you may not be allowed to delete files afterwards.
+
+## Do not repeat what does not work
+
+- A denied command stays denied. Do not send it again, nor the same action in another form (another tool, flag, path
+  or script). Continue without it and report it under `risks`.
+- If the same command fails twice with the same error, change the approach. If there is no other approach, hand off
+  with state `BLOCKED`: the command, the error and what you tried.
+- A leftover file you cannot delete is not a reason to stop: name it under `risks` and move on.
