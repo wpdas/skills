@@ -31,6 +31,14 @@ Checking code, models or an agent's output.
 | --- | --- |
 | [`iphone-safari`](skills/iphone-safari/README.md) | Shows a web page as Safari on an iPhone draws it, from a Mac: pictures and measures in the simulator, with the on-screen keyboard simulated, and the rules to place sheets and chats over it. |
 
+### Building
+
+Producing something specific.
+
+| Skill | What it does |
+| --- | --- |
+| [`brand-kit`](skills/brand-kit/README.md) | Designs a logo in rounds, with different marks compared at real sizes and another try as often as needed, then builds the favicons and app icons from the chosen one. Designs the picture of a shared link (SEO art, `og:image`) the same way, and the App Store and Google Play pictures from the real screens of the app. |
+
 ## Install
 
 Requires Node.js 22 or newer.

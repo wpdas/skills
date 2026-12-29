@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- A starting point for the pictures of the stores: copy it to the project and make it look like the brand. store.mjs
+     gives it window.ART = { title, sub, tag, offset, shots, brand, size }. The words carry data-copy, so that the script
+     can check them. Opened by hand it shows the example below. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  html, body { width: 100%; height: 100%; overflow: hidden }
+  /* --u is a hundredth of the narrow side (less on a squarer picture), so one drawing serves every size. */
+  body { --u: min(1vw, .56vh); position: relative; background: var(--ground); color: var(--ink); font-family: Brand, system-ui, sans-serif }
+  h1 { font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance }
+  h1 em { font-style: normal; color: var(--accent) }
+  p { line-height: 1.3; color: var(--soft); text-wrap: balance }
+  .shape { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background: var(--accent); border-radius: 50% 50% 0 0 / 12% 12% 0 0; transform: scaleX(1.3) }
+
+  /* Portrait: the words at the top, the device cut by the foot. */
+  .copy { position: absolute; left: 8%; right: 8%; top: 5.5%; text-align: center }
+  h1 { font-size: calc(var(--u) * 9.6) }
+  p { font-size: calc(var(--u) * 4.2); margin-top: calc(var(--u) * 2.6) }
+  .device { position: absolute; left: 50%; top: 27%; width: calc(var(--u) * 76); transform: translateX(-50%) }
+
+  /* Landscape: the words in the middle, where no store cuts, and the devices at the sides. */
+  .wide { --u: 1vh }
+  .wide .copy { left: 50%; right: auto; top: 50%; width: 38%; transform: translate(-50%, -50%) }
+  .wide.none .copy { width: 70% }
+  .wide h1 { font-size: calc(var(--u) * 11) }
+  .wide .shape { height: 24% }
+  .wide .device { top: 14%; width: calc(var(--u) * 50) }
+  .wide .device:nth-of-type(1) { left: 14%; transform: translateX(-50%) rotate(-6deg) }
+  .wide .device:nth-of-type(2) { left: 86%; transform: translateX(-50%) rotate(6deg) }
+  .wide .icon { display: block; width: calc(var(--u) * 13); border-radius: 22.5%; margin: 0 auto calc(var(--u) * 3) }
+  .icon { display: none }
+
+  /* Neutral devices: neither store wants to see the device of the other. */
+  .device { background: #17171c; border-radius: calc(var(--u) * 11); padding: calc(var(--u) * 1.8); box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 9) rgb(0 0 0 / .28) }
+  .screen { position: relative; overflow: hidden; border-radius: calc(var(--u) * 9.4); background: var(--screen) }
+  .status { height: calc(var(--u) * 9); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--u) * 7); font: 600 calc(var(--u) * 3.3) system-ui, sans-serif; color: var(--status) }
+  .status i { width: calc(var(--u) * 6.4); height: calc(var(--u) * 3); border-radius: calc(var(--u)); background: currentColor }
+  .iphone .status::before { content: ""; position: absolute; left: 50%; top: calc(var(--u) * 2.2); width: 29%; height: calc(var(--u) * 5.4); border-radius: 99px; background: #000; transform: translateX(-50%) }
+  .android .status::before { content: ""; position: absolute; left: 50%; top: calc(var(--u) * 2.4); width: calc(var(--u) * 4.2); aspect-ratio: 1; border-radius: 50%; background: #000; transform: translateX(-50%) }
+  .tablet .device { width: 82%; border-radius: calc(var(--u) * 5); padding: calc(var(--u) * 2.4) }
+  .tablet .screen { border-radius: calc(var(--u) * 2.8) }
+  .tablet .status { height: calc(var(--u) * 5); padding: 0 calc(var(--u) * 3); font-size: calc(var(--u) * 2.2) }
+  .tablet .status i { width: calc(var(--u) * 4); height: calc(var(--u) * 1.9) }
+  .screen img { display: block; width: 100% }
+</style>
+</head>
+<body>
+<script>
+  const art = window.ART ?? { title: 'What the person <em>gains</em>', sub: 'One line that says how.', shots: [], brand: {}, size: { width: innerWidth, height: innerHeight, frame: 'iphone' } };
+  const { brand, size } = art;
+  const colors = { ground: '#f6f4fb', ink: '#17132b', soft: '#5f5b73', accent: '#5b21b6', screen: '#ffffff', status: '#17132b', ...brand.colors };
+  for (const [name, value] of Object.entries(colors)) document.body.style.setProperty(`--${name}`, value);
+  // Paths of "brand" are relative to this file.
+  if (brand.font) document.head.insertAdjacentHTML('beforeend', `<style>@font-face{font-family:Brand;font-weight:100 900;src:url("${brand.font}")}</style>`);
+  const wide = size.width > size.height;
+  document.body.className = `${size.frame} ${wide ? 'wide' : ''}`;
+  const device = shot => `<div class="device"><div class="screen"><div class="status"><span>9:41</span><i></i></div><img src="${shot}" alt="" data-offset="${art.offset ?? 0}"></div></div>`;
+  document.body.insertAdjacentHTML('beforeend', '<span class="shape"></span>' +
+    (size.frame === 'none' ? '' : art.shots.slice(0, wide ? 2 : 1).map(device).join('')) +
+    `<section class="copy">${brand.icon ? `<img class="icon" src="${brand.icon}" alt="">` : ''}<h1><span data-copy>${art.title}</span></h1>${art.sub ? `<p><span data-copy>${art.sub}</span></p>` : ''}</section>`);
+  // "offset", a hundredth of the height of the screen, brings up what is lower in it.
+  for (const image of document.querySelectorAll('[data-offset]')) image.style.marginTop = `${-image.dataset.offset * innerHeight / innerWidth}%`;
+</script>
+</body>
+</html>
