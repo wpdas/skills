@@ -1,4 +1,9 @@
-# skills
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/readme-dark.svg">
+    <img src="brand/readme-light.svg" width="560" alt="Knack AI Skills. Teach your coding agent once. Reuse it in every project.">
+  </picture>
+</h1>
 
 Agent skills for AI coding agents: Claude Code, OpenCode, Codex and any other harness that reads the
 [`SKILL.md` format](https://agentskills.io). Install them with the [`skills` CLI](https://github.com/vercel-labs/skills).
@@ -72,6 +77,7 @@ skills/
     scripts/        # scripts the skill runs
 tests/
   <skill-name>/     # tests for its scripts, not installed
+brand/              # the logo and the art of this page, not installed
 AGENTS.md           # guide for agents maintaining this repository (CLAUDE.md imports it)
 CONVENTIONS.md      # how skills here are written
 IDEAS.md            # patterns that may become skills
