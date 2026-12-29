@@ -43,6 +43,7 @@ Producing something specific.
 | Skill | What it does |
 | --- | --- |
 | [`brand-kit`](skills/brand-kit/README.md) | Designs a logo in rounds, with different marks compared at real sizes and another try as often as needed, then builds the favicons and app icons from the chosen one. Designs the picture of a shared link (SEO art, `og:image`) the same way, and the App Store and Google Play pictures from the real screens of the app. |
+| [`living-mascot`](skills/living-mascot/README.md) | Brings the mascot of a site or app to life, in 3D and with no library: it follows the cursor, sleeps, thinks, talks and opens a chat. Asks for pictures of the mascot and draws it from them. |
 
 ## Install
 
