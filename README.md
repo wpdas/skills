@@ -1,7 +1,7 @@
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/readme-dark.svg">
-    <img src="brand/readme-light.svg" width="560" alt="Knack AI Skills. Teach your coding agent once. Reuse it in every project.">
+    <img src="brand/readme-light.svg" width="560" alt="Gandos AI Skills. Teach your coding agent once. Reuse it in every project.">
   </picture>
 </h1>
 
