@@ -17,6 +17,7 @@ skills/<name>/          # everything here is installed on the user's machine
   README.md             # required; for people. Installed too, so SKILL.md does not point to it
   references/ templates/ scripts/   # only if needed
 tests/<name>/           # tests for the skill's scripts; not installed
+brand/                  # logo and README art, light and dark; not installed
 ```
 
 Folders are flat: `skills/<name>/`, never `skills/<category>/<name>/`. Categories exist only in the README.
