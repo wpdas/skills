@@ -23,6 +23,14 @@ The machine the agent runs on.
 | --- | --- |
 | [`keep-awake`](skills/keep-awake/README.md) | Keeps the computer from going to sleep while an agent works, on macOS, Linux and Windows, and lets go when the work ends. |
 
+### Quality
+
+Checking code, models or an agent's output.
+
+| Skill | What it does |
+| --- | --- |
+| [`iphone-safari`](skills/iphone-safari/README.md) | Shows a web page as Safari on an iPhone draws it, from a Mac: pictures and measures in the simulator, with the on-screen keyboard simulated, and the rules to place sheets and chats over it. |
+
 ## Install
 
 Requires Node.js 22 or newer.
