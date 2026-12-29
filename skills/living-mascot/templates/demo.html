@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mascot</title>
+<!-- The mascot alive, to show to the user: `node look.mjs <this folder> --serve`. With ?sheet it is every mood and angle
+     side by side, which look.mjs photographs. -->
+<link rel="stylesheet" href="mascot.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #15131c; color: #f4f2f8; }
+  header { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; text-align: center; }
+  h1 { margin: 0; font-size: clamp(30px, 6vw, 56px); line-height: 1.1; }
+  main { background: #f5f3f8; color: #1d1a26; min-height: 130vh; padding: 60px 24px; }
+  .moods { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .moods button { font: inherit; padding: 10px 16px; border-radius: 99px; border: 1px solid #6b6578; background: none; color: inherit; }
+  .chat { position: fixed; z-index: 20; right: 16px; bottom: 104px; width: min(340px, calc(100vw - 32px)); padding: 16px; border-radius: 20px; background: #fff; color: #1d1a26; box-shadow: 0 16px 50px #0004; }
+  .chat form { display: flex; gap: 8px; }
+  .chat input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; font-size: 16px; border-radius: 99px; border: 1px solid #ccc; }
+  .chat form button { height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: #1d1a26; color: #fff; font: inherit; }
+</style>
+<body>
+<script type="module">
+import { chatMood, createMascot, moods, pictureRenderer, placeMascot, shaderRenderer, stillFrame } from './mascot.js';
+
+// A mascot of pictures has `pictures.js` in place of `shader.js`: export const pictures = { attentive: 'a.png', ... }.
+const pictures = await import('./pictures.js').then(module => module.pictures, () => null);
+const source = pictures ? null : (await import('./shader.js')).shader;
+const renderer = pictures ? pictureRenderer(pictures) : shaderRenderer(source);
+const query = new URLSearchParams(location.search);
+
+/** One picture of a frame. */
+async function photographer(side) {
+  const holder = Object.assign(document.createElement('div'), { style: `position:fixed;left:-9999px;width:${side}px;height:${side}px` });
+  document.body.append(holder);
+  const drawing = shaderRenderer(source)(holder, side);
+  if (!drawing) throw new Error('no WebGL 2');
+  while (drawing.state() === 'building') await new Promise(requestAnimationFrame);
+  if (drawing.state() === 'failed') throw new Error('the shader does not build: see the console');
+  return frame => { drawing.draw(frame); return drawing.element.toDataURL('image/png'); };
+}
+
+if (query.has('sheet')) {
+  try {
+    if (!source) throw new Error('the sheet is of a mascot drawn by a shader');
+    const take = await photographer(360);
+    const at = (mood, change = {}) => take({ ...stillFrame(mood), ...change });
+    const cell = (label, src, size = 180) => `<figure style="margin:0;text-align:center;font-size:13px"><img src="${src}" width="${size}" height="${size}" style="object-fit:contain"><figcaption>${label}</figcaption></figure>`;
+    const row = (background, ink, cells) => `<div style="display:flex;gap:12px;align-items:center;padding:16px 24px;background:${background};color:${ink}">${cells.join('')}</div>`;
+    const turned = (x, y) => ({ lookX: x, lookY: y, yaw: x * 0.46, pitch: -y * 0.36 });
+    const references = query.getAll('ref').map((src, index) => cell(`reference ${index + 1}`, src, 240));
+    document.body.innerHTML =
+      (references.length ? row('#fff', '#222', references) : '') +
+      row('#15131c', '#ddd', Object.keys(moods).map(mood => cell(mood, at(mood)))) +
+      row('#f5f3f8', '#333', [['left', -1, 0], ['right', 1, 0], ['up', 0, 1], ['down', 0, -1], ['corner', -0.75, 0.6]].map(([label, x, y]) => cell(label, at('attentive', turned(x, y))))) +
+      row('#15131c', '#ddd', [28, 40, 56, 72, 96, 158].map(size => cell(`${size}px`, at('attentive'), size))) +
+      row('#f5f3f8', '#333', [28, 40, 56, 72, 96, 158].map(size => cell(`${size}px`, at('attentive'), size)));
+    await Promise.all([...document.images].map(image => image.decode().catch(() => { throw new Error(`${image.src.slice(0, 80)} is not a picture`); })));
+    window.done = 'ok';
+  } catch (error) { window.done = `error: ${error.message}`; }
+} else if (query.has('still')) {
+  try { window.done = (await photographer(Number(query.get('still')) || 640))(stillFrame(query.get('mood') ?? 'attentive')); }
+  catch (error) { window.done = `error: ${error.message}`; }
+} else {
+  document.body.innerHTML = `
+    <header><span class="mascot-home"></span><h1>The mascot, alive</h1>
+      <p>Move the cursor, leave the window for five seconds, scroll down, press it.</p>
+      <div class="moods">${['attentive', 'happy', 'thinking', 'talking'].map(mood => `<button type="button" data-mood="${mood}">${mood}</button>`).join('')}<button type="button" data-jump>jump</button></div>
+    </header><main><h2>The page goes on</h2><p>It is in the corner now.</p></main>
+    <button type="button" class="mascot-button" aria-label="Open the chat" aria-expanded="false"><span class="mascot"></span></button>
+    <section class="chat" role="dialog" aria-label="Chat" hidden><p role="status">Hi! Ask me anything. This is only a rehearsal.</p>
+      <form><input aria-label="Message" placeholder="Type a message"><button>Send</button></form></section>`;
+  const [button, figure, home, chat] = ['.mascot-button', '.mascot', '.mascot-home', '.chat'].map(selector => document.querySelector(selector));
+  let live = false;
+  const place = placeMascot(button, figure, home, { ready: () => live });
+  const mascot = createMascot(figure, { renderer, drawnAt: 158, onLive: () => { live = true; } });
+  const tell = chatMood(mascot.setMood);
+  let isOpen = false;
+  button.addEventListener('click', () => {
+    isOpen = !isOpen;
+    chat.hidden = !isOpen;
+    button.setAttribute('aria-expanded', isOpen);
+    button.setAttribute('aria-label', isOpen ? 'Close the chat' : 'Open the chat');
+    place.setAway(isOpen);
+    tell({ isOpen, status: 'idle' });
+  });
+  chat.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const said = chat.querySelector('p');
+    said.textContent = '…';
+    tell({ isOpen, status: 'waiting' });
+    setTimeout(() => { said.textContent = 'This is where the answer goes.'; tell({ isOpen, status: 'answered' }); }, 2500);
+  });
+  document.querySelector('.moods').addEventListener('click', ({ target }) => {
+    if (target.dataset.mood) mascot.setMood(target.dataset.mood);
+    if ('jump' in target.dataset) mascot.jump();
+  });
+}
+</script>
