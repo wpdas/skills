@@ -1,7 +1,15 @@
+<p align="center">
+  <img src="../../examples/living-mascot/teo.gif" width="260" alt="Téo, a robot's head in satin metal with a violet visor: looks to both sides, smiles and jumps, thinks, falls asleep and wakes up.">
+  <img src="../../examples/living-mascot/pebble.gif" width="260" alt="An orange pebble with an antenna doing the same.">
+</p>
+
 # living-mascot
 
 Brings the mascot of a site or app to life in the browser: it follows the cursor, blinks, falls asleep when nobody is there, thinks
 and talks, and opens a chat when pressed. In 3D, with no 3D library.
+
+Above, five seconds of two of them: Téo, drawn from pictures of an image model, and the example that comes with the skill. Téo is the mascot of a real app
+and is only shown here: his drawing is not in the skill.
 
 ## Install
 
